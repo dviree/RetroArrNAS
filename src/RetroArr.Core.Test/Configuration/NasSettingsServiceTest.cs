@@ -65,6 +65,43 @@ namespace RetroArr.Core.Test.Configuration
         }
 
         [Test]
+        public async System.Threading.Tasks.Task TheTrashDayFolders_CanBeTurnedOff()
+        {
+            var saved = Environment.GetEnvironmentVariable("TRASH_DAY_FOLDERS");
+            try
+            {
+                var media = _config.LoadMediaSettings();
+                media.TrashPath = Path.Combine(_root, "bin");
+                _config.SaveMediaSettings(media);
+                var trash = new RetroArr.Core.Games.TrashService(_config);
+                var file = Path.Combine(_root, "game.nsp");
+                File.WriteAllText(file, "x");
+
+                Environment.SetEnvironmentVariable("TRASH_DAY_FOLDERS", "false");
+                var entry = await trash.MoveAsync(file);
+
+                Assert.That(Path.GetDirectoryName(entry!.TrashPath), Is.EqualTo(Path.Combine(_root, "bin")), "right in the bin");
+                Assert.That(trash.Restore(entry.Id), Is.True);
+            }
+            finally { Environment.SetEnvironmentVariable("TRASH_DAY_FOLDERS", saved); }
+        }
+
+        [Test]
+        public void TheCompressionEnding_CanBeTurnedOff()
+        {
+            var saved = Environment.GetEnvironmentVariable("PS_COMPRESSION_SUFFIX");
+            try
+            {
+                var folder = Directory.CreateDirectory(Path.Combine(_root, "Game")).FullName;
+                File.WriteAllText(Path.Combine(folder, "ampr_zstd-000.pak"), "z");
+                Assert.That(RetroArr.Core.Download.PlayStationImporter.CompressionSuffix(folder, RetroArr.Core.Games.PlayStationFormat.Lz4Folder), Is.EqualTo("-zstd"));
+                Environment.SetEnvironmentVariable("PS_COMPRESSION_SUFFIX", "false");
+                Assert.That(RetroArr.Core.Download.PlayStationImporter.CompressionSuffix(folder, RetroArr.Core.Games.PlayStationFormat.Lz4Folder), Is.Empty);
+            }
+            finally { Environment.SetEnvironmentVariable("PS_COMPRESSION_SUFFIX", saved); }
+        }
+
+        [Test]
         public void ThePasswordList_IsKeptOnePerLine()
         {
             var service = new NasSettingsService(_config);
@@ -85,7 +122,8 @@ namespace RetroArr.Core.Test.Configuration
             var groups = new[] { "files", "cleanup", "playstation", "switch", "bios", "system" };
             Assert.That(NasSettingsService.Definitions.Select(d => d.Group).Distinct(), Is.SubsetOf(groups));
             Assert.That(NasSettingsService.Definitions.Select(d => d.Key), Is.Unique);
-            Assert.That(NasSettingsService.Definitions.Where(d => d.Key.Contains("KEY") || d.Key.Contains("PASSWORD") && d.Key != "ARCHIVE_PASSWORDS"), Is.Empty,
+            Assert.That(NasSettingsService.Definitions.Where(d => d.Key.Contains("API_KEY") || d.Key.Contains("APIKEY") || d.Key.Contains("TOKEN")
+                    || d.Key.Contains("PASSWORD") && d.Key != "ARCHIVE_PASSWORDS"), Is.Empty,
                 "API keys and account passwords stay in compose");
         }
     }

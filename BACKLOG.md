@@ -19,6 +19,8 @@ Found bugs, stubs and ideas. Put no personal data here: no owner or host names, 
 - Upgrade trail from 0.28.1 to 0.29.0 (`trail upgrade`, then restart the agent).
 
 ## Done (latest first)
+- Settings > NAS also covers the work folders, Switch keys file, converter lock file, and switches for trash day
+  folders, empty-folder cleanup, the -lz4/-zstd ending and the PS5 update/DLC size limit.
 - Settings > NAS: every NAS setting (file actions, cleanup, PS, Switch, BIOS, AI) and the archive password list, set
   from the web UI instead of compose. Saved values win over compose.
 - The trash keeps each day's things in a folder named by the date (bin/261118/...); emptied day folders go.

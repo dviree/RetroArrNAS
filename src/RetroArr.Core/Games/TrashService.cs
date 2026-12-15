@@ -137,7 +137,9 @@ namespace RetroArr.Core.Games
             var payloadName = isDir ? new DirectoryInfo(Path.TrimEndingDirectorySeparator(sourcePath)).Name : Path.GetFileName(sourcePath);
             if (payloadName.StartsWith('.')) payloadName = "_" + payloadName;
             // Each day's things lie in a folder of their own, named by the date: bin/261118/<what went>
-            var day = Directory.CreateDirectory(Path.Combine(root, DayFolderName(DateTime.Now))).FullName;
+            // (TRASH_DAY_FOLDERS=false: right in the bin, as before)
+            var day = string.Equals(Environment.GetEnvironmentVariable("TRASH_DAY_FOLDERS"), "false", StringComparison.OrdinalIgnoreCase)
+                ? root : Directory.CreateDirectory(Path.Combine(root, DayFolderName(DateTime.Now))).FullName;
             var destPath = FreeName(day, payloadName);
             var entry = new TrashEntry
             {

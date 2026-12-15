@@ -88,6 +88,10 @@ Every setting below can also be set in RetroArr under Settings > NAS. A value se
 | Variable | Default | |
 |---|---|---|
 | `FILE_ACTIONS` | on (bin auto-empty off) | Imports, moves, naming, cleanup to the configured bin, merges and BIOS sorting run by default. `off`, `false` or `dryrun` logs plans only. A job list (`import`, `cleanup`, `switch`, `ps4merge`, `psnames`, `bios`) enables selected jobs. `on` enables file handling but never automatic bin emptying. Automatic permanent purge requires an explicit `trash` entry (e.g. `on,trash`) and positive trash retention. Manual bin emptying remains available. Operations are recorded in `files.log`. |
+| `PS5_EXTRAS_MAX_MB` | `1024` | A PS5 PKG smaller than this, with nothing else telling what it is, is an update or DLC |
+| `PS_COMPRESSION_SUFFIX` | `true` | End a compressed PS5 game folder in `-lz4` or `-zstd`; `false` leaves the names alone |
+| `TRASH_DAY_FOLDERS` | `true` | Put what goes to the trash in a folder per day (`bin/261104/`); `false` puts it right in the bin |
+| `CLEANUP_EMPTY_FOLDERS` | `true` | The cleanup removes empty folders in move-mode download folders; `false` leaves them |
 | `ARCHIVE_WAIT_HOURS` | `3` | A rar/7z set in a watch folder is left to JDownloader: RetroArr unpacks it only once it has lain untouched this long and JDownloader has not unpacked it (a folder of the same name with files, such as `extracted/<name>`, is imported instead). A manual import does not wait |
 | `ARCHIVE_PASSWORDS`, `ARCHIVE_PASSWORDS_FILE` | -, `archive-passwords.txt` in the config folder | A locked rar/7z is opened as JDownloader does: the passwords in the list (one per line, or `;`-separated in the variable), then what the names hold (a site tag like `[SITE.COM]`, a domain, the release name) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL`, `AI_MIN_CONFIDENCE` | off, -, 0.70 | AI naming before IGDB |

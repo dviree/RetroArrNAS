@@ -121,7 +121,9 @@ namespace RetroArr.Core.Games
         /// </summary>
         internal IEnumerable<string> EmptyDownloadFolders()
         {
-            var roots = (DownloadRoots ?? _config.LoadDownloadClients()
+            // CLEANUP_EMPTY_FOLDERS=false: empty folders in the downloads are left alone
+            if (string.Equals(Environment.GetEnvironmentVariable("CLEANUP_EMPTY_FOLDERS"), "false", StringComparison.OrdinalIgnoreCase)) yield break;
+            var roots =(DownloadRoots ?? _config.LoadDownloadClients()
                     .Where(c => c.Enable && c.DeleteSourceAfterImport
                         && c.Implementation.Equals(Download.WatchFolderClient.ImplementationName, StringComparison.OrdinalIgnoreCase))
                     .Select(c => c.Host))

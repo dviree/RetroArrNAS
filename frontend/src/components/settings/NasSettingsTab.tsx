@@ -8,7 +8,7 @@ interface Props {
 
 const GROUPS: { key: string; title: string; text: string }[] = [
   { key: 'files', title: 'File actions', text: 'What RetroArr may move, copy, rename, trash or unpack on its own. Every step is written to files.log.' },
-  { key: 'cleanup', title: 'Cleanup and trash', text: 'Leftovers and empty folders. Nothing is deleted: what goes lies in the trash, in a folder per day.' },
+  { key: 'cleanup', title: 'Cleanup, trash and work folders', text: 'Leftovers, empty folders and where RetroArr works. Nothing is deleted: what goes lies in the trash. Where the trash is, and how long it keeps things, is under Settings > Media.' },
   { key: 'playstation', title: 'PlayStation', text: 'Where PS4 and PS5 games, PKGs, updates, DLC and compressed copies go, and what is renamed or merged.' },
   { key: 'switch', title: 'Switch', text: 'The merge of base game, update and DLC into one file per game.' },
   { key: 'bios', title: 'BIOS', text: 'Sorting loose BIOS files into a folder per platform. Folders already there are never touched.' },

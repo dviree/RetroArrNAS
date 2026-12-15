@@ -78,8 +78,8 @@ namespace RetroArr.Core.Download
         /// <summary>Where an update or DLC PKG goes in the extras folder: updates/ or dlc/, by its name or else its package.</summary>
         internal static string ExtrasFolderFor(string root, string pkg) => ExtrasFolderFor(root, ExtrasKind(pkg));
 
-        /// <summary>A PS5 game PKG is many GB: one under this with a PS5 title ID is an update or a DLC.</summary>
-        internal static long SmallPkg = 1L << 30;
+        /// <summary>A PS5 game PKG is many GB: one under this with a PS5 title ID is an update or a DLC (PS5_EXTRAS_MAX_MB, default 1024).</summary>
+        internal static long SmallPkg = (long.TryParse(Environment.GetEnvironmentVariable("PS5_EXTRAS_MAX_MB"), out var mb) && mb >= 0 ? mb : 1024) << 20;
 
         /// <summary>
         /// Update or Dlc for a PKG that is one, null for a game: its name ("[Update]", "[DLC ...]"), else its own header,
@@ -165,9 +165,14 @@ namespace RetroArr.Core.Download
         internal string ZstdLibrary = Environment.GetEnvironmentVariable("PS_ZSTD_LIBRARY") ?? "/nas/games/ps5zstd";
 
         /// <summary>A zstd-compressed game folder: "zstd" in its name, or ampr_zstd-*.pak / *.zst files in it.</summary>
-        /// <summary>"-zstd" or "-lz4" for a compressed PS5 game folder, by what is in it; empty for anything else.</summary>
+        /// <summary>
+        /// "-zstd" or "-lz4" for a compressed PS5 game folder, by what is in it; empty for anything else, or when
+        /// PS_COMPRESSION_SUFFIX=false (the names are then left without it).
+        /// </summary>
         internal static string CompressionSuffix(string folder, PlayStationFormat format) =>
-            format != PlayStationFormat.Lz4Folder ? string.Empty : IsZstd(folder) ? "-zstd" : "-lz4";
+            format != PlayStationFormat.Lz4Folder
+            || string.Equals(Environment.GetEnvironmentVariable("PS_COMPRESSION_SUFFIX"), "false", StringComparison.OrdinalIgnoreCase)
+                ? string.Empty : IsZstd(folder) ? "-zstd" : "-lz4";
 
         internal static bool IsZstd(string path)
         {

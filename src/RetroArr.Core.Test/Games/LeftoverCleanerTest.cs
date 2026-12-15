@@ -67,6 +67,12 @@ namespace RetroArr.Core.Test.Games
             var hidden = Directory.CreateDirectory(Path.Combine(downloads, ".jd-temp")).FullName;
             Old(hidden);
 
+            // Turned off, they stay
+            var saved = Environment.GetEnvironmentVariable("CLEANUP_EMPTY_FOLDERS");
+            Environment.SetEnvironmentVariable("CLEANUP_EMPTY_FOLDERS", "false");
+            try { Assert.That(_cleaner.EmptyDownloadFolders(), Is.Empty); }
+            finally { Environment.SetEnvironmentVariable("CLEANUP_EMPTY_FOLDERS", saved); }
+
             await _cleaner.RunOnceAsync();
 
             Assert.That(Directory.Exists(Path.Combine(downloads, "Game-GRP")), Is.False, "an empty release folder goes, with its empty folders");

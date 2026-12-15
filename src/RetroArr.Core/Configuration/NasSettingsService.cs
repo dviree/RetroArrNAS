@@ -13,7 +13,8 @@ namespace RetroArr.Core.Configuration
         /// <summary>How the page shows it: a choice of options, a number, or text.</summary>
         public string Kind => Options != null ? "choice"
             : Key.EndsWith("_DAYS", StringComparison.Ordinal) || Key.EndsWith("_HOURS", StringComparison.Ordinal)
-              || Key.EndsWith("_MINUTES", StringComparison.Ordinal) || Key.EndsWith("_CONFIDENCE", StringComparison.Ordinal) ? "number" : "text";
+              || Key.EndsWith("_MINUTES", StringComparison.Ordinal) || Key.EndsWith("_CONFIDENCE", StringComparison.Ordinal)
+              || Key.EndsWith("_MB", StringComparison.Ordinal) ? "number" : "text";
     }
 
     /// <summary>What the page gets for one setting: its description, what is saved, what compose gives, what is in force.</summary>
@@ -64,6 +65,14 @@ namespace RetroArr.Core.Configuration
             new("CLEANUP_DAYS", "cleanup", "Untouched for (days)", "How long a leftover or an empty folder must be untouched before it goes.", "2", null),
             new("CLEANUP_FOLDERS", "cleanup", "More folders to clean",
                 "Folders whose contents go the same way, separated by ';'. The folders themselves stay.", "", null),
+            new("CLEANUP_EMPTY_FOLDERS", "cleanup", "Remove empty download folders",
+                "Remove folders with no file anywhere below them in move-mode download folders (never extracted/, usenet/ or qBittorrent's).", "true",
+                new[] { "true", "false" }),
+            new("TRASH_DAY_FOLDERS", "cleanup", "A trash folder per day",
+                "What goes to the trash lies in a folder named by the day, like bin/261104/. Off: right in the bin.", "true", new[] { "true", "false" }),
+            new("PS_STAGING", "cleanup", "PlayStation work folder", "Where RetroArr unpacks PlayStation archives before importing.", "/temp/retroarr-ps", null),
+            new("SWITCH_WORK", "cleanup", "Switch work folder", "Where the Switch merge works.", "/temp/retroarr-switch", null),
+            new("PS4_PKG_WORK", "cleanup", "PS4 merge work folder", "Where the PS4 base and update are built into one PKG.", "/temp/retroarr-ps4-merge", null),
 
             // PlayStation
             new("PS_IMPORT_FOLDERS", "playstation", "Import game folders",
@@ -73,6 +82,12 @@ namespace RetroArr.Core.Configuration
             new("PS_LIBRARY_EXTRA", "playstation", "Other PS libraries",
                 "Other PlayStation libraries (an LZ4 or zstd library), separated by ','. Only renamed, never filled.", "", null),
             new("PS_BACKPORT_FOLDER", "playstation", "Updates, DLC and backports", "Where PS5 updates, DLC and backports are kept.", "/nas/games/backport-updates-dlc", null),
+            new("PS5_EXTRAS_MAX_MB", "playstation", "PS5 update/DLC size limit (MB)",
+                "A PS5 PKG smaller than this, with nothing else telling what it is, is taken for an update or DLC and goes to the updates/DLC folder.", "1024", null),
+            new("PS_COMPRESSION_SUFFIX", "playstation", "-lz4 / -zstd in folder names",
+                "End a compressed PS5 game folder's name in -lz4 or -zstd, by what is in it.", "true", new[] { "true", "false" }),
+            new("PS_HOLD_FILE", "playstation", "Converter lock file",
+                "While this file exists (an LZ4/zstd converter is at work), no PlayStation download counts as finished.", "/host-tmp/ps5-smart-converter.lock", null),
             new("PS_RENAME", "playstation", "Name PS games", "Give PS entries that are only a title ID, or a release name, the game's name.", "true", new[] { "true", "false" }),
             new("PS_EXTRAS_SORT", "playstation", "Sort updates and DLC",
                 "Sort what lies loose in the updates/DLC folder into updates/, dlc/ and backport/.", "true", new[] { "true", "false" }),
@@ -83,6 +98,8 @@ namespace RetroArr.Core.Configuration
             // Switch
             new("SWITCH_MERGE_MINUTES", "switch", "Switch merge every (minutes)", "How often the Switch merge runs.", "30", null),
             new("SWITCH_PARTS_FOLDER", "switch", "Switch parts folder", "Where Switch updates and DLC wait to be merged.", "/nas/games/switch-parts", null),
+            new("SWITCH_KEYS_FILE", "switch", "Switch keys file",
+                "Where the Switch keys file lies (its contents are never shown). The merge is off until it is there.", "/app/config/switch/prod.keys", null),
 
             // BIOS
             new("BIOS_SORT", "bios", "BIOS sorter",
