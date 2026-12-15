@@ -19,6 +19,8 @@ Found bugs, stubs and ideas. Put no personal data here: no owner or host names, 
 - Upgrade trail from 0.28.1 to 0.29.0 (`trail upgrade`, then restart the agent).
 
 ## Done (latest first)
+- Settings > NAS: every NAS setting (file actions, cleanup, PS, Switch, BIOS, AI) and the archive password list, set
+  from the web UI instead of compose. Saved values win over compose.
 - The trash keeps each day's things in a folder named by the date (bin/261118/...); emptied day folders go.
 - The cleanup removes empty folders left in move-mode watch folders (2 days untouched; never the root, extracted/,
   usenet/ or hidden folders, never in a copy-only folder such as qBittorrent's).

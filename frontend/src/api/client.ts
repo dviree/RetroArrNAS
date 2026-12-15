@@ -982,6 +982,27 @@ export interface MonitorSearchResultDto {
   scored: ScoredReleaseDto[];
 }
 
+// The NAS edition's settings: the environment variables RetroArr reads, set from the settings page
+export interface NasSetting {
+  key: string;
+  group: string;
+  label: string;
+  help: string;
+  kind: 'choice' | 'number' | 'text';
+  default: string;
+  options: string[] | null;
+  saved: string | null;
+  fromCompose: string | null;
+  effective: string;
+}
+
+export const nasSettingsApi = {
+  get: () => apiClient.get<NasSetting[]>('/settings/nas'),
+  save: (values: Record<string, string>) => apiClient.post<NasSetting[]>('/settings/nas', values),
+  getPasswords: () => apiClient.get<{ text: string }>('/settings/nas/passwords'),
+  savePasswords: (text: string) => apiClient.post<{ text: string }>('/settings/nas/passwords', { text }),
+};
+
 export const monitorApi = {
   setMonitored: (gameId: number, monitored: boolean) =>
     apiClient.put<{ id: number; monitored: boolean }>(`/games/${gameId}/monitored`, { monitored }),

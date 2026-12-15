@@ -182,6 +182,11 @@ namespace RetroArr.Host
             // Note: ConfigurationService adds "/config" to the path passed to it
             var configService = new ConfigurationService(exePath, secretProtector);
             builder.Services.AddSingleton(configService);
+
+            // The NAS settings page: what is saved there is set as its environment variable before any service reads it
+            var nasSettings = new NasSettingsService(configService);
+            nasSettings.Apply();
+            builder.Services.AddSingleton(nasSettings);
             if (secretProtector != null) builder.Services.AddSingleton(secretProtector);
 
             // Outgoing proxy: one stable IWebProxy on HttpClient.DefaultProxy. No client

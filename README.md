@@ -83,6 +83,8 @@ This fork adds what a download-and-sort pipeline on a NAS needs, so no scripts r
 
 **NAS environment**
 
+Every setting below can also be set in RetroArr under Settings > NAS. A value set there wins over the compose file and is kept in `nas-settings.json` in the config folder; an empty field falls back to compose, then to the default. The archive password list is edited on the same page. API keys stay in compose.
+
 | Variable | Default | |
 |---|---|---|
 | `FILE_ACTIONS` | on (bin auto-empty off) | Imports, moves, naming, cleanup to the configured bin, merges and BIOS sorting run by default. `off`, `false` or `dryrun` logs plans only. A job list (`import`, `cleanup`, `switch`, `ps4merge`, `psnames`, `bios`) enables selected jobs. `on` enables file handling but never automatic bin emptying. Automatic permanent purge requires an explicit `trash` entry (e.g. `on,trash`) and positive trash retention. Manual bin emptying remains available. Operations are recorded in `files.log`. |

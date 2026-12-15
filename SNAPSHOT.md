@@ -46,5 +46,10 @@ This file only says where things are. Update it when a task changes them.
 - `IO/FileLog`: every move, copy, trash, restore, purge and delete, and each "WOULD ..." step of a dry run, goes to one file, files.log.
 - `BiosSorter`: off by default, with a dry run first. It never takes apart folders it did not create.
 
+## Settings
+- `Configuration/NasSettingsService` + `Api.V3/Settings/NasSettingsController` (`/api/v3/settings/nas`) + the web UI tab
+  `frontend/src/components/settings/NasSettingsTab.tsx`: the NAS environment variables, saved in `nas-settings.json` and
+  set as variables at startup (Program.cs) and on save, so they win over compose.
+
 ## Rules that shape the code
 These are the learnings in `.trail/learnings/`. Read them with `trail ask`.
