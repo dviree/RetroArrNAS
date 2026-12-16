@@ -83,7 +83,7 @@ This fork adds what a download-and-sort pipeline on a NAS needs, so no scripts r
 
 **NAS environment**
 
-Every setting below can also be set in RetroArr under Settings > NAS. A value set there wins over the compose file and is kept in `nas-settings.json` in the config folder; an empty field falls back to compose, then to the default. The archive password list is edited on the same page. API keys stay in compose.
+Every setting below can also be set in RetroArr under Settings > Custom settings by dviree. A value set there wins over the compose file and is kept in `nas-settings.json` in the config folder; an empty field falls back to compose, then to the default. The archive password list is edited on the same page. API keys stay in compose.
 
 | Variable | Default | |
 |---|---|---|

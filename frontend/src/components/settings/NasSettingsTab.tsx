@@ -71,9 +71,9 @@ const NasSettingsTab: React.FC<Props> = ({ t }) => {
 
   return (
     <div className="settings-section" id="nas">
-      <h2>NAS</h2>
+      <h2>{t('settingsNas')}</h2>
       <p className="settings-description">
-        Everything the NAS edition does on its own. A value set here wins over the compose file; leave a field empty to use
+        The settings for what the NAS edition added: everything it does on its own. A value set here wins over the compose file; leave a field empty to use
         compose or RetroArr's default (shown in grey).
       </p>
 

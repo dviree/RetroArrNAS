@@ -52,7 +52,7 @@ const Settings: React.FC = () => {
   const tabs: TabDef[] = [
     { id: 'media',        label: t('settingsMedia') || 'Media',                       icon: faFolderOpen,    group: 'library' },
     { id: 'platforms',    label: t('platforms') || 'Platforms',                        icon: faLayerGroup,    group: 'library' },
-    { id: 'nas',          label: t('settingsNas') || 'NAS',                             icon: faServer,        group: 'library' },
+    { id: 'nas',          label: t('settingsNas') || 'Custom settings by dviree',                             icon: faServer,        group: 'library' },
     { id: 'metadata',     label: t('settingsMetadataProviders') || 'Metadata Providers', icon: faTags,         group: 'connections' },
     { id: 'accounts',     label: t('settingsAccounts') || 'Accounts',                   icon: faUserCircle,    group: 'connections' },
     { id: 'proxy',        label: t('settingsProxy') || 'Proxy',                         icon: faNetworkWired,  group: 'connections' },
