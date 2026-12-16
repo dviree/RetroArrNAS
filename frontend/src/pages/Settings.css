@@ -235,6 +235,33 @@
   border-color: var(--ctp-blue);
 }
 
+/* A text area looks like the inputs beside it (the archive password list) */
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--ctp-crust);
+  color: var(--ctp-text);
+  border: 1px solid var(--ctp-surface0);
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.875rem;
+  resize: vertical;
+}
+
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--ctp-blue);
+}
+
+.form-group textarea::placeholder {
+  color: var(--ctp-overlay0);
+}
+
+/* Each group of the custom settings page stands apart from the one before */
+#nas h3 {
+  margin-top: 2rem;
+}
+
 .form-group input::placeholder {
   color: var(--ctp-overlay0);
 }
